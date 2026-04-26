@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: AuthZone
+
+esia:
+  filter:
+    excludeUrls:
+      - /api/public
