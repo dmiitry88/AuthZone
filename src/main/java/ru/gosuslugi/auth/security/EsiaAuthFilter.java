@@ -33,8 +33,8 @@ public class EsiaAuthFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain
     ) throws ServletException, IOException {
-        String user = request.getHeader(AUTH_HEADER);
-        if (user == null || user.isBlank()) {
+        String token = request.getHeader(AUTH_HEADER);
+        if (token == null || token.isBlank()) {
             response.setStatus(HttpStatus.UNAUTHORIZED.value());
             response.setContentType("text/plain;charset=UTF-8");
             response.getWriter().write("Не авторизирован");
@@ -43,7 +43,7 @@ public class EsiaAuthFilter extends OncePerRequestFilter {
 
         UsernamePasswordAuthenticationToken authentication =
                 new UsernamePasswordAuthenticationToken(
-                        user,
+                        token,
                         null,
                         List.of(new SimpleGrantedAuthority("ROLE_USER"))
                 );
